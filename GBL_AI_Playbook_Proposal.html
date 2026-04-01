@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBL AI Playbook Proposal</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: #d8d8d8;
+    line-height: 1.55;
+    font-size: 10.5pt;
+   -webkit-font-smoothing: antialiased;
+  }
+
+  :root {
+   --brand: #0a2240;
+   --brand-mid: #143a6b;
+   --accent-bg: #eaeff5;
+   --warm-bg: #f1f4f8;
+   --text: #1a1a1a;
+   --muted: #5a6a7a;
+   --border: #c8d0dc;
+   --white: #ffffff;
+  }
+
+  /* ── Page ── */
+  .page {
+    width: 210mm; min-height: 297mm;
+    margin: 20px auto; background: var(--white);
+    padding: 20mm 22mm 26mm 22mm;
+    box-shadow: 0 2px 18px rgba(0,0,0,.12);
+    position: relative;
+    page-break-after: always;
+  }
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; }
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid var(--brand);
+    padding-bottom: 5px; margin-bottom: 24px;
+    font-size: 7pt; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .header .brand { color: var(--brand); font-weight: 700; }
+  .header .sep { color: var(--border); margin: 0 5px; }
+
+  /* ── Footer ── */
+  .footer {
+    position: absolute; bottom: 16mm; left: 22mm; right: 22mm;
+    display: flex; justify-content: space-between;
+    font-size: 7pt; color: var(--muted);
+    border-top: 1px solid var(--border); padding-top: 5px;
+  }
+
+  /* ── Typography ── */
+  .section-label {
+    font-size: 7pt; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--brand);
+    border-bottom: 1.5px solid var(--brand);
+    padding-bottom: 3px; margin-bottom: 16px;
+  }
+  h1 { font-size: 26pt; font-weight: 800; color: var(--text); line-height: 1.12; margin-bottom: 5px; }
+  h1.title { font-size: 30pt; margin-bottom: 2px; }
+  .subtitle { font-size: 16pt; font-weight: 300; color: #444; margin-bottom: 18px; }
+  h2 { font-size: 17pt; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.22; }
+  h3 { font-size: 10.5pt; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  p { margin-bottom: 9px; }
+  .lead { font-size: 10.5pt; line-height: 1.6; }
+
+  /* ── Meta row ── */
+  .meta-row {
+    display: flex; gap: 44px;
+    margin: 24px 0 28px; padding: 14px 0;
+    border-top: 1.5px solid var(--border);
+    border-bottom: 1.5px solid var(--border);
+  }
+  .meta-item .label {
+    font-size: 6.5pt; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
+  }
+  .meta-item .value { font-size: 13pt; font-weight: 700; color: var(--text); }
+
+  /* ── Quote block ── */
+  .quote-block {
+    background: var(--warm-bg); border-left: 3px solid var(--brand);
+    padding: 12px 16px; margin: 16px 0;
+  }
+  .quote-block .qlabel {
+    font-size: 6.5pt; font-weight: 700; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--brand); margin-bottom: 5px;
+  }
+  .quote-block em { font-size: 9.5pt; line-height: 1.55; color: #333; }
+
+  /* ── Sprint blocks ── */
+  .sprint-block {
+    display: flex; gap: 16px;
+    background: var(--warm-bg); padding: 13px 16px; margin-bottom: 10px;
+  }
+  .sprint-block .sprint-label { min-width: 66px; flex-shrink: 0; }
+  .sprint-block .sprint-label .num { font-size: 10.5pt; font-weight: 700; color: var(--brand); }
+  .sprint-block .sprint-label .period { font-size: 7.5pt; color: var(--muted); }
+  .sprint-block .sprint-body h3 { margin-bottom: 4px; font-size: 10pt; }
+  .sprint-block .sprint-body ul { margin: 0; padding-left: 15px; }
+  .sprint-block .sprint-body li { margin-bottom: 3px; font-size: 9pt; line-height: 1.45; }
+
+  /* ── Sprint lifecycle ── */
+  .lifecycle-row { display: flex; gap: 8px; margin: 10px 0 14px; }
+  .lifecycle-phase {
+    flex: 1; text-align: center; padding: 8px 6px;
+    background: var(--warm-bg); border-top: 3px solid var(--brand);
+  }
+  .lifecycle-phase .lp-title {
+    font-size: 7.5pt; font-weight: 700; color: var(--brand);
+    text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px;
+  }
+  .lifecycle-phase .lp-desc { font-size: 7pt; color: var(--muted); line-height: 1.35; }
+
+  /* ── Support section ── */
+  .support-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin: 10px 0;
+  }
+  .support-card {
+    background: var(--brand); color: var(--white);
+    padding: 12px 14px; border-radius: 2px;
+  }
+  .support-card h4 {
+    font-size: 9pt; font-weight: 700; margin-bottom: 3px;
+    color: var(--white);
+  }
+  .support-card .freq {
+    font-size: 6.5pt; letter-spacing: .1em; text-transform: uppercase;
+    opacity: .6; margin-bottom: 5px;
+  }
+  .support-card p { font-size: 8pt; line-height: 1.45; opacity: .88; margin-bottom: 0; }
+
+  /* ── Objectives table ── */
+  .obj-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  .obj-table th {
+    background: var(--brand); color: var(--white);
+    font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase;
+    padding: 7px 9px; text-align: left;
+  }
+  .obj-table td {
+    padding: 9px; border-bottom: 1px solid var(--border);
+    vertical-align: top; font-size: 9pt; line-height: 1.42;
+  }
+  .obj-table .sprint-id { font-weight: 700; color: var(--brand); font-size: 10pt; }
+  .obj-table .sprint-time { font-size: 7.5pt; color: var(--muted); }
+  .obj-table .obj-title { font-weight: 700; font-size: 9.5pt; margin-bottom: 2px; }
+  .obj-table .obj-desc { font-size: 8.5pt; color: #444; }
+
+  /* ── Grid ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .card { background: var(--warm-bg); padding: 12px 14px; border-radius: 2px; }
+  .card .card-num { font-size: 7.5pt; font-weight: 700; color: var(--brand); margin-bottom: 3px; }
+  .card h3 { font-size: 10pt; margin-bottom: 4px; }
+  .card p { font-size: 8.5pt; color: #444; margin-bottom: 0; line-height: 1.45; }
+
+  /* ── Team ── */
+  .team-row { display: flex; gap: 16px; margin: 12px 0; }
+  .team-member {
+    flex: 1; background: var(--warm-bg); padding: 14px 16px;
+    border-top: 3px solid var(--brand);
+  }
+  .team-member .tm-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  }
+  .team-member .headshot {
+    width: 58px; height: 58px; border-radius: 50%;
+    object-fit: cover; flex-shrink: 0;
+    border: 2px solid var(--border);
+  }
+  .team-member .tm-info { flex: 1; }
+  .team-member .name { font-size: 11pt; font-weight: 700; margin-bottom: 1px; }
+  .team-member .title-line {
+    font-size: 8pt; color: #444; margin-bottom: 2px; line-height: 1.35;
+  }
+  .team-member .role {
+    font-size: 7.5pt; text-transform: uppercase; letter-spacing: .1em;
+    color: var(--brand); margin-bottom: 4px; margin-top: 2px;
+  }
+  .team-member p { font-size: 8.5pt; color: #444; line-height: 1.45; margin-bottom: 0; }
+
+  .ref-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+  .ref-tag {
+    background: var(--warm-bg); border: 1px solid var(--border);
+    padding: 5px 12px; font-size: 8.5pt; font-weight: 600;
+    color: var(--brand); border-radius: 2px;
+  }
+
+  /* ── Pricing ── */
+  .pricing-card { display: flex; gap: 0; border: 1.5px solid var(--border); margin: 14px 0; }
+  .pricing-left {
+    background: var(--brand); color: var(--white);
+    padding: 20px 22px; min-width: 200px;
+  }
+  .pricing-left .plabel {
+    font-size: 6.5pt; letter-spacing: .14em;
+    text-transform: uppercase; opacity: .65; margin-bottom: 5px;
+  }
+  .pricing-left .ptitle { font-size: 12pt; font-weight: 700; margin-bottom: 14px; line-height: 1.3; }
+  .pricing-left .pprice { font-size: 24pt; font-weight: 800; margin-bottom: 1px; }
+  .pricing-left .pprice-sub { font-size: 8pt; opacity: .65; }
+  .pricing-right { padding: 16px 20px; flex: 1; }
+  .pricing-right ul { list-style: none; padding: 0; }
+  .pricing-right li { padding: 2.5px 0; font-size: 8.5pt; line-height: 1.42; }
+  .pricing-right li::before { content: "\2713"; color: var(--brand); margin-right: 7px; font-weight: 700; }
+
+  /* ── Menu ── */
+  .menu-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-num { font-size: 17pt; font-weight: 800; color: var(--brand); opacity: .25; min-width: 30px; }
+  .menu-body h3 { font-size: 10pt; margin-bottom: 2px; }
+  .menu-body p { font-size: 8.5pt; color: #444; margin-bottom: 0; line-height: 1.45; }
+
+  /* ── Conditions ── */
+  .cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .cond-cell { background: var(--warm-bg); padding: 11px 13px; }
+  .cond-cell h3 { font-size: 9.5pt; margin-bottom: 4px; }
+  .cond-cell p { font-size: 8pt; color: #444; margin-bottom: 0; line-height: 1.45; }
+
+  .small-note { font-size: 8pt; color: var(--muted); font-style: italic; line-height: 1.45; }
+  .spacer { height: 14px; }
+  .spacer-sm { height: 7px; }
+
+  /* ── Value prop strip ── */
+  .value-strip {
+    background: var(--brand); color: var(--white);
+    padding: 14px 18px; margin: 14px 0; border-radius: 2px;
+  }
+  .value-strip p { font-size: 9.5pt; line-height: 1.55; margin-bottom: 0; opacity: .92; }
+  .value-strip strong { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE 1 — COVER & ENGAGEMENT OVERVIEW
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div><span class="brand">GBL INVESTMENT HOLDINGS</span><span class="sep">|</span>AI Playbook &amp; Adoption Programme<span class="sep">|</span>Confidential</div>
+  </div>
+
+  <div style="margin-top: 6px;">
+    <div class="section-label" style="border: none; padding: 0; margin-bottom: 8px; font-size: 7.5pt;">PROPOSAL &middot; CONFIDENTIAL</div>
+    <h1 class="title">AI Playbook &amp; Adoption Programme</h1>
+    <div class="subtitle">GBL Investment Holdings</div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-item">
+      <div class="label">DURATION</div>
+      <div class="value">3 sprints</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">OBJECTIVES</div>
+      <div class="value">3 measurable outcomes</div>
+    </div>
+    <div class="meta-item">
+      <div class="label">KICK OFF</div>
+      <div class="value">April 2026</div>
+    </div>
+  </div>
+
+  <div class="section-label">00 - OUR UNDERSTANDING</div>
+  <h2>The challenge with AI today</h2>
+
+  <p class="lead">There is a significant amount of noise in the AI space, and the landscape is shifting rapidly. New models, tools, and capabilities emerge on a weekly cycle - what represents best-in-class today may be obsolete within months. Off-the-shelf platform solutions promise efficiency but require team members to be trained on entirely new processes, consuming the very time and focus the platform was meant to free up. Worse, these platforms are designed around generic workflows that fail to account for how your team actually operates, and they cannot keep pace with the rate of change in the underlying technology.</p>
+
+  <p class="lead">Sustainable AI adoption is not a one-time strategic project. It is a cultural shift that must be championed from the partnership level down. Partners need to set the tone, define what good looks like, and visibly integrate AI into how the firm operates. We have seen that when leadership treats AI purely as a delegated experiment rather than a strategic priority, adoption stalls at the individual level and never compounds across the organisation.</p>
+
+  <p class="lead">These factors require an ongoing strategic partnership with a team that operates across the AI landscape and surfaces the highest-value use cases as new tools evolve and enable new workflows. As an independent third party, we provide impartial guidance that an internal team cannot - working from the analyst level up to leadership alignment, ensuring buy-in at every layer of the organisation and that AI capability is built continuously, not in a single engagement that loses momentum once it ends.</p>
+
+  <div class="spacer"></div>
+
+  <div class="section-label">01 - ENGAGEMENT OVERVIEW</div>
+  <h2>From fundamentals to an embedded AI playbook</h2>
+
+  <p class="lead">This engagement delivers a structured, sprint-based AI playbook across GBL Investment Holdings - operating simultaneously top-down (partner &amp; leadership alignment) and bottom-up (analyst &amp; associate tool development). Two senior consultants lead every session, ensuring continuity, challenge, and creative breadth throughout.</p>
+
+  <p class="lead">The programme is anchored around a recurring client lead who owns sprint objectives and reports findings to senior leadership. Each sprint carries one to two concrete, measurable objectives - starting with eliminating internal PowerPoint creation - so every cycle delivers something tangible and defensible, not theoretical.</p>
+
+  <p class="lead">This AI playbook development is the first phase of a broader strategic AI partnership. Following the initial sprints, a menu of follow-on offerings allows GBL to continue building capability based on emergent needs - from best-in-class AI toolkits to ongoing strategic advisory.</p>
+
+  <div class="footer">
+    <span>Hebbian GmbH &middot; April 2026</span>
+    <span>Page 1 of 6</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE 2 — WHY US
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div><span class="brand">GBL INVESTMENT HOLDINGS</span><span class="sep">|</span>AI Playbook &amp; Adoption Programme<span class="sep">|</span>Confidential</div>
+  </div>
+
+  <div class="section-label">02 - WHY US</div>
+  <h2>Combined depth across AI architecture and deal flow</h2>
+
+  <p class="lead">No single individual or small internal team can keep pace with the rate of change across AI tooling, model releases, and workflow automation. A strategic AI partnership with a team that operates across funds and organisations ensures GBL receives curated, high-signal guidance - not more noise contributing to AI fatigue.</p>
+
+  <p class="lead">The result: your team stays focused on using AI to become better investors - not on becoming AI engineers. We handle the technical depth, the curation, and the continuous iteration so your analysts and partners can focus on deal quality and decision-making.</p>
+
+  <div class="team-row">
+    <div class="team-member">
+      <div class="tm-header">
+        <img class="headshot" src="cameron-weibel.png" alt="Cameron Weibel">
+        <div class="tm-info">
+          <div class="name">Cameron Weibel</div>
+          <div class="title-line">Co-Founder, Hebbian &middot; Manager of AI, SWISS International Air Lines</div>
+        </div>
+      </div>
+      <div class="role">Technical AI Depth</div>
+      <p>Deep, hands-on experience in AI architecture, model orchestration, MCP server infrastructure, and agentic system design. Extensive track record teaching AI to professionals of all levels and across industries. Brings the technical rigour required to build, validate, and continuously update AI skills and workflows at institutional quality.</p>
+    </div>
+    <div class="team-member">
+      <div class="tm-header">
+        <img class="headshot" src="spencer-johnson.png" alt="Spencer Johnson">
+        <div class="tm-info">
+          <div class="name">Spencer Johnson</div>
+          <div class="title-line">Manager, Deals Strategy &amp; Value Creation, PwC Switzerland</div>
+        </div>
+      </div>
+      <div class="role">Deal Floor Context</div>
+      <p>Has operated directly in the deal environments that GBL works within and understands from the advisory side which workflows yield the highest return. Bridges AI capability with investment process reality, ensuring every tool and workflow maps to how the team actually works on live transactions.</p>
+    </div>
+  </div>
+
+  <div class="value-strip">
+    <p><strong>The combination is the differentiator.</strong> Cameron brings the technical foundation to build what works. Spencer ensures it maps to the workflows that move the needle on deal quality and throughput. Together, both consultants are present for every session - providing continuity, creative tension, and the dual lens of technology and transaction experience that a single-discipline team cannot replicate.</p>
+  </div>
+
+  <div class="spacer-sm"></div>
+  <h3 style="margin-bottom: 8px;">Enterprise &amp; fund references</h3>
+  <p style="font-size: 9pt; color: var(--muted); margin-bottom: 8px;">We have delivered AI strategy, adoption, and tooling across a range of institutional environments - from global corporates to family offices managing concentrated portfolios.</p>
+  <div class="ref-tags">
+    <div class="ref-tag">Swiss International Air Lines</div>
+    <div class="ref-tag">Lufthansa Group</div>
+    <div class="ref-tag">IMA USA</div>
+    <div class="ref-tag">Family Offices - Zurich</div>
+    <div class="ref-tag">PwC</div>
+  </div>
+
+  <div class="footer">
+    <span>Hebbian GmbH &middot; April 2026</span>
+    <span>Page 2 of 6</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE 3 — SPRINT STRUCTURE, TIMELINE & SUPPORT MODEL
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div><span class="brand">GBL INVESTMENT HOLDINGS</span><span class="sep">|</span>AI Playbook &amp; Adoption Programme<span class="sep">|</span>Confidential</div>
+  </div>
+
+  <div class="section-label">03 - SPRINT STRUCTURE &amp; TIMELINE</div>
+  <h2>Three sprints &middot; clear objectives each</h2>
+
+  <p style="margin-bottom: 6px;">Each sprint follows a consistent lifecycle with defined touchpoints before, during, and after workshops. Separate alignment meetings with the partnership team ensure top-down visibility throughout.</p>
+
+  <h3 style="font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px; margin-top: 10px;">Sprint lifecycle</h3>
+
+  <div class="lifecycle-row">
+    <div class="lifecycle-phase">
+      <div class="lp-title">Planning</div>
+      <div class="lp-desc">Sprint kick-off. Confirm objectives, success criteria, logistics.</div>
+    </div>
+    <div class="lifecycle-phase">
+      <div class="lp-title">Workshops</div>
+      <div class="lp-desc">Hands-on sessions. Live demos, recordings, interactive exercises.</div>
+    </div>
+    <div class="lifecycle-phase">
+      <div class="lp-title">Support</div>
+      <div class="lp-desc">Activity logging, use-case identification, best practice reinforcement.</div>
+    </div>
+    <div class="lifecycle-phase">
+      <div class="lp-title">Retrospective</div>
+      <div class="lp-desc">Review outcomes vs. objectives. Confirm next sprint priorities.</div>
+    </div>
+  </div>
+
+  <div class="sprint-block">
+    <div class="sprint-label">
+      <div class="num">Sprint 1</div>
+      <div class="period">Weeks 1&ndash;6</div>
+    </div>
+    <div class="sprint-body">
+      <h3>Kick-off &amp; AI Fundamentals</h3>
+      <ul>
+        <li>3 hands-on workshops: AI fundamentals, applied investment workflows, agentic tooling &amp; HTML output</li>
+        <li>Live demos and screen recordings - not slide presentations</li>
+        <li>Summary transcriptions and recordings shared after every session</li>
+        <li>Planning session with client lead: establish sprint cadence, success criteria, Sprint 1 objective</li>
+        <li>Separate alignment meeting with partnership team (top-down objectives and strategic direction)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sprint-block">
+    <div class="sprint-label">
+      <div class="num">Sprint 2</div>
+      <div class="period">Weeks 7&ndash;12</div>
+    </div>
+    <div class="sprint-body">
+      <h3>Discovery &amp; Applied Tool Development</h3>
+      <ul>
+        <li>Working sessions with analyst cohort: review work product, challenge outputs, inject new techniques</li>
+        <li>Sprint objectives confirmed with client lead one sprint ahead</li>
+        <li>Live use-case log and prompt library maintained and shared after each session</li>
+        <li>AI as sparring partner throughout - no prescribed verdicts</li>
+        <li>Partnership team readout: findings, use-case prioritisation, blockers</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sprint-block">
+    <div class="sprint-label">
+      <div class="num">Sprint 3</div>
+      <div class="period">Weeks 13&ndash;18</div>
+    </div>
+    <div class="sprint-body">
+      <h3>Embed, Scale &amp; Playbook Delivery</h3>
+      <ul>
+        <li>Scope broadens from cohort to wider team adoption and workflow standardisation</li>
+        <li><strong>Deliverable: GBL AI Playbook</strong> - consolidated from session logs, transcriptions, and use cases</li>
+        <li>Final partnership team presentation: before-and-after for every use case, ROI framing</li>
+        <li>Internal champion identified and briefed for ongoing self-sufficiency</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="spacer-sm"></div>
+
+  <h3 style="font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin-bottom: 8px;">How we support you - throughout every sprint</h3>
+
+  <div class="support-grid">
+    <div class="support-card">
+      <h4>Analyst Working Sessions</h4>
+      <div class="freq">BI-WEEKLY &middot; 90 MINUTES</div>
+      <p>Part review, part live build. We challenge the quality of AI-generated output, refine prompt technique, and introduce new use cases tailored to the team's active deal pipeline. Every session builds directly on the last.</p>
+    </div>
+    <div class="support-card">
+      <h4>Client Lead Syncs</h4>
+      <div class="freq">BI-WEEKLY &middot; 45 MINUTES</div>
+      <p>Status, blockers, and forward planning. We surface adoption friction early, confirm the next sprint objective, and align on leadership readout content so the client lead is never surprised.</p>
+    </div>
+    <div class="support-card">
+      <h4>Leadership Readouts</h4>
+      <div class="freq">MONTHLY &middot; 60 MINUTES</div>
+      <p>Structured presentation to the partner team: sprint findings, time-saved metrics, live use-case demos, and a prioritised roadmap for the next cycle. Strategic AI investment framing included.</p>
+    </div>
+    <div class="support-card">
+      <h4>Priority Async Support</h4>
+      <div class="freq">ONGOING &middot; BETWEEN SESSIONS</div>
+      <p>Direct access between sessions for prompt troubleshooting, workflow refinement, and ad-hoc questions. We maintain momentum so the team never stalls waiting for the next scheduled touchpoint.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Hebbian GmbH &middot; April 2026</span>
+    <span>Page 3 of 6</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE 4 — SPRINT OBJECTIVES & WORKSHOP DELIVERY
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div><span class="brand">GBL INVESTMENT HOLDINGS</span><span class="sep">|</span>AI Playbook &amp; Adoption Programme<span class="sep">|</span>Confidential</div>
+  </div>
+
+  <div class="section-label">04 - SPRINT OBJECTIVES</div>
+  <h2>Three sprints &middot; one concrete objective each</h2>
+
+  <p>Objectives are confirmed one sprint in advance with the client lead. The sequencing below represents the recommended arc; the client lead retains authority to adjust priorities between sprints based on team feedback and leadership input.</p>
+
+  <table class="obj-table">
+    <thead>
+      <tr>
+        <th style="width:65px">SPRINT</th>
+        <th style="width:38%">OBJECTIVE</th>
+        <th>TARGET OUTCOME</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="sprint-id">S1</div>
+          <div class="sprint-time">Weeks 1&ndash;6</div>
+        </td>
+        <td>
+          <div class="obj-title">No internal PowerPoint</div>
+          <div class="obj-desc">All internal deliverables produced as Claude-to-HTML or structured markdown. Zero slide decks created from scratch.</div>
+        </td>
+        <td>Analysts produce at least one full internal memo in HTML format; partners receive and accept it. Formatting time falls from ~20 hrs to &lt;2 hrs/week.</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="sprint-id">S2</div>
+          <div class="sprint-time">Weeks 7&ndash;12</div>
+        </td>
+        <td>
+          <div class="obj-title">AI-assisted deal screening</div>
+          <div class="obj-desc">First-pass CIM / IM analysis using Claude. Structured output: key financials, red flags, growth thesis. Sparring partner framing - no verdict.</div>
+        </td>
+        <td>Team completes at least 3 CIM reviews using AI tooling; client lead confirms at least one insight surfaced that analysts would have missed.</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="sprint-id">S3</div>
+          <div class="sprint-time">Weeks 13&ndash;18</div>
+        </td>
+        <td>
+          <div class="obj-title">Playbook delivery &amp; workflow scaling</div>
+          <div class="obj-desc">Standardise proven workflows across the full team. Deliver the GBL AI Playbook - consolidated from logs, transcriptions, and use cases across all sprints.</div>
+        </td>
+        <td>All analysts independently running sprint-proven workflows. AI Playbook signed off by leadership. Before-and-after documented for every use case.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="spacer"></div>
+
+  <div class="section-label">05 - WORKSHOP DELIVERY</div>
+  <h2>Hands-on &amp; tailored to GBL's objectives</h2>
+
+  <p>Workshops are conducted through live demos, screen recordings, and interactive exercises - not slide presentations. If the programme's own objective is to eliminate PowerPoint, we lead by example from session one.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>During sessions</h3>
+      <p>Live tool walkthroughs and real-time prompting exercises on actual GBL workflows. Screen recording of every demo for the team's reference library.</p>
+    </div>
+    <div class="card">
+      <h3>After sessions</h3>
+      <p>Summary transcriptions and full recordings shared within 24 hours. Use-case log updated. Prompt library maintained and distributed to all participants.</p>
+    </div>
+    <div class="card">
+      <h3>Deliverables</h3>
+      <p>No interim decks or reports. The sole formal deliverable is the <strong>GBL AI Playbook</strong> after Sprint 3 - built from real session logs and transcriptions, not from templates.</p>
+    </div>
+    <div class="card">
+      <h3>Partnership team</h3>
+      <p>Separate meetings with the partnership team at each sprint touchpoint ensure top-down alignment, strategic direction, and clear visibility into adoption progress.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Hebbian GmbH &middot; April 2026</span>
+    <span>Page 4 of 6</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE 5 — INVESTMENT & WHAT COMES NEXT
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div><span class="brand">GBL INVESTMENT HOLDINGS</span><span class="sep">|</span>AI Playbook &amp; Adoption Programme<span class="sep">|</span>Confidential</div>
+  </div>
+
+  <div class="section-label">06 - INVESTMENT</div>
+  <h2>Per-sprint pricing</h2>
+
+  <p>Both consultants are present for every session throughout the engagement. Pricing is per sprint, invoiced at sprint start. VAT applicable at Swiss rate where relevant. Expenses (travel within Switzerland) invoiced separately at cost.</p>
+
+  <div class="pricing-card">
+    <div class="pricing-left">
+      <div class="plabel">AI PLAYBOOK PROGRAMME</div>
+      <div class="ptitle">AI Strategy &amp; Adoption<br>3 Sprints</div>
+      <div class="pprice">CHF 28,000</div>
+      <div class="pprice-sub">Per 6 wk. Sprint</div>
+    </div>
+    <div class="pricing-right">
+      <ul>
+        <li>3 hands-on kick-off workshops (Sprint 1) - live demos, not slides</li>
+        <li>Bi-weekly working sessions with analyst cohort throughout</li>
+        <li>Bi-weekly client lead syncs at every touchpoint</li>
+        <li>Monthly leadership readouts with time-saved evidence</li>
+        <li>Partnership team alignment meetings each sprint</li>
+        <li>Summary transcriptions and recordings after every session</li>
+        <li>Live use-case log and prompt library</li>
+        <li>Sparring partner output framework across all workflows</li>
+        <li>Internal champion coaching</li>
+        <li>Priority async support between sessions</li>
+        <li>GBL AI Playbook - built from real tools, not templates</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="section-label">07 - WHAT COMES NEXT</div>
+  <h2>Subsequent offerings</h2>
+
+  <p>The AI playbook is the first phase of a broader partnership. After completing the initial sprints, the following options are available based on GBL's emergent needs. The <strong>buy vs. build decision</strong> - whether to train the team to build AI tools in-house or have us provide solutions out of the box - is made after the playbook sprints, informed by what the team has learned.</p>
+
+  <div class="menu-item">
+    <div class="menu-num">01</div>
+    <div class="menu-body">
+      <h3>Best-in-class AI Toolkit Access</h3>
+      <p>Expert-made, validated, and continuously updated AI skills and prompt libraries tailored to GBL's investment workflows. The team stays current without dedicating internal bandwidth to AI research and development.</p>
+    </div>
+  </div>
+  <div class="menu-item">
+    <div class="menu-num">02</div>
+    <div class="menu-body">
+      <h3>AI curation &amp; database development</h3>
+      <p>Internal database discovery and creation, integrated with your existing technology stack. Structured data ingestion from OneDrive, Outlook, and vendor sources with deal-level indexing and source weighting.</p>
+    </div>
+  </div>
+  <div class="menu-item">
+    <div class="menu-num">03</div>
+    <div class="menu-body">
+      <h3>Changes in AI Updates &amp; Leadership Reporting</h3>
+      <p>Quarterly updates on key trends in AI and tracking of AI adoption metrics for firm leadership. Provides specific, investor-ready reporting on how the team is leveraging AI across deal flow, diligence, and portfolio management.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Hebbian GmbH &middot; April 2026</span>
+    <span>Page 5 of 6</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     PAGE 6 — COMMERCIAL CONDITIONS
+     ════════════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="header">
+    <div><span class="brand">GBL INVESTMENT HOLDINGS</span><span class="sep">|</span>AI Playbook &amp; Adoption Programme<span class="sep">|</span>Confidential</div>
+  </div>
+
+  <div class="section-label">08 - COMMERCIAL CONDITIONS</div>
+  <h2>Key terms</h2>
+
+  <div class="cond-grid">
+    <div class="cond-cell">
+      <h3>Billing &amp; Payment</h3>
+      <p>Per-sprint fee invoiced at the start of each sprint. Payment within 30 days of invoice date.</p>
+    </div>
+    <div class="cond-cell">
+      <h3>Cancellation</h3>
+      <p>Either party may terminate with 30 days written notice after Sprint 1. No cancellation fee applies after the first sprint.</p>
+    </div>
+    <div class="cond-cell">
+      <h3>Expenses</h3>
+      <p>Travel within Switzerland billed at cost. Accommodation required for workshops if not held in Zurich - billed at cost with prior approval.</p>
+    </div>
+    <div class="cond-cell">
+      <h3>Scope Changes</h3>
+      <p>Additional workshops or deliverables outside the agreed scope quoted separately. Client lead has authority to request minor scope adjustments within sessions.</p>
+    </div>
+    <div class="cond-cell">
+      <h3>IP &amp; Confidentiality</h3>
+      <p>All client data and internal documents remain confidential. Prompt libraries and playbook deliverables are owned by GBL on delivery. No client information used in any other engagement.</p>
+    </div>
+    <div class="cond-cell">
+      <h3>Extension</h3>
+      <p>Programme may be extended via the subsequent offerings or on a sprint-by-sprint basis at the prevailing rate. Extension terms confirmed during Sprint 3 retrospective.</p>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+  <p class="small-note">Proposal valid for 30 days from date of issue. All fees in Swiss Francs (CHF). Ex. VAT charged at applicable Swiss rate where required. This document is confidential and prepared exclusively for GBL Investment Holdings.</p>
+
+  <div class="footer">
+    <span>Hebbian GmbH &middot; April 2026</span>
+    <span>Page 6 of 6</span>
+  </div>
+</div>
+
+
+</body>
+</html>
